@@ -58,7 +58,10 @@ class Generation:
             {"role": "user", "content": f"Input: {question}\nAnswer:"},
         ]
         t = self.tokenizer.apply_chat_template(
-            messages, add_generation_prompt=True, tokenize=True
+            messages,
+            add_generation_prompt=True,
+            tokenize=True,
+            return_dict=False,
         )
         if isinstance(t, torch.Tensor):
             t = t.tolist()
@@ -112,8 +115,6 @@ class Generation:
                 input_ids,
                 attention_mask=attention_mask,
                 do_sample=False,
-                temperature=0.0,
-                top_k=0,
                 **self._gen_kw(),
             )
         return self._decode_new_tokens(outputs, input_ids.shape[-1])
