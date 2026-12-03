@@ -15,3 +15,7 @@ ipywidgets
 baycomp
 certifi
 gensim
+peft
+transformers
+trl
+

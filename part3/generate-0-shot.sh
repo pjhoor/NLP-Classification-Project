@@ -21,7 +21,7 @@ source /home/scur0110/venv/bin/activate
 
 echo "Executing python script"
 #Generating the in-distribution predictions
-python3 part3/utils/generate.py \
+python3 NLP-Classification-Project/part3/utils/generate.py \
   --instruction_type "${INSTRUCTION_TYPE}" \
   --model_name "${MODEL_NAME}" \
   --input_path "${INPUT_ID_PATH}" \
