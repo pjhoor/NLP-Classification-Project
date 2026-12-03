@@ -15,13 +15,18 @@ MODEL_NAME="qwen-0.5b-instruct"
 INPUT_ID_PATH="part3/data/cross_validation_sets.pkl"
 OUTPUT_ID_PATH="part3/predictions"
 
+cd "$PROJECT_HOME"
+
 echo "Activating environment"
 #Add the path to the virtual environment you have created
 source /home/scur0110/venv/bin/activate
 
+echo "Creating output directory"
+mkdir -p "$OUTPUT_ID_PATH"
+
 echo "Executing python script"
 #Generating the in-distribution predictions
-python3 NLP-Classification-Project/part3/utils/generate.py \
+python3 part3/utils/generate.py \
   --instruction_type "${INSTRUCTION_TYPE}" \
   --model_name "${MODEL_NAME}" \
   --input_path "${INPUT_ID_PATH}" \
