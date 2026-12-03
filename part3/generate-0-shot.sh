@@ -11,7 +11,7 @@ date '+[%H:%M:%S-%d/%m/%y]'
 #Change the directories to correspond to the ones you have saved the project and data
 PROJECT_HOME=/home/scur0110/NLP-Classification-Project
 INSTRUCTION_TYPE="0-shot"
-MODEL_NAME="qwen-0.5b-instruct"
+MODEL_NAME="llama-3b-instruct" # llama-3b-instruct # qwen-0.5b-instruct
 INPUT_ID_PATH="part3/data/cross_validation_sets.pkl"
 OUTPUT_ID_PATH="part3/predictions"
 
