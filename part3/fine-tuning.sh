@@ -11,15 +11,20 @@ date '+[%H:%M:%S-%d/%m/%y]'
 PROJECT_HOME=/home/scur0110/NLP-Classification-Project
 FOLD=0
 MODEL_NAME="qwen-0.5b-instruct"
-INPUT_PATH="/part3/data/cross_validation_sets.pkl"
-OUTPUT_DIR="/part3/lora-models"
+INPUT_PATH="part3/data/cross_validation_sets.pkl"
+OUTPUT_DIR="part3/lora-models"
+
+cd "$PROJECT_HOME"
 
 echo "Activating environment"
 #Add the path to the virtual environment you have created
 source /home/scur0110/venv/bin/activate
 
+echo "Creating output directory"
+mkdir -p "$OUTPUT_ID_PATH"
+
 echo "Starting fine-tuning"
-python3 /part3/utils/fine_tuning.py \
+python3 part3/utils/fine_tuning.py \
   --model_name "${MODEL_NAME}" \
   --input_path "${INPUT_PATH}" \
   --output_dir "${OUTPUT_DIR}" \
