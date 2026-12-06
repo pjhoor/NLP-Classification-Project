@@ -21,7 +21,7 @@ if _NLTK_DATA not in nltk.data.path:
 class DipperParaphraser(object):
     def __init__(self, model="kalpeshk2011/dipper-paraphraser-xxl", verbose=True):
         time1 = time.time()
-        self.tokenizer = T5Tokenizer.from_pretrained('google/t5-v1_1-xxl')
+        self.tokenizer = T5Tokenizer.from_pretrained('google/t5-v1_1-xxl', use_fast=False)
         self.model = T5ForConditionalGeneration.from_pretrained(model, device_map="auto", torch_dtype=torch.float16)
         if verbose:
             print(f"{model} model loaded in {time.time() - time1}")

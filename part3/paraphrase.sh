@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --time=01:30:00
+#SBATCH --time=00:20:00
 #SBATCH --partition=gpu_a100
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -15,13 +15,18 @@ INPUT_PATH="part3/data/cross_validation_sets.pkl"
 OUTPUT_PATH="part3/data/paraphrases"
 NUM_SAMPLES_PER_CLASS=100
 
+cd "$PROJECT_HOME"
+
 echo "Activating environment"
 #Add the path to the virtual environment you have created
 source /home/scur0110/venv/bin/activate
 
-export HF_HOME=/projects/0/gusr0466/eilia/hf_cache
-export NLTK_DATA=/projects/0/gusr0466/eilia/nltk_data
-huggingface-cli download kalpeshk2011/dipper-paraphraser-xxl --max-workers 1
+export HF_HOME=/home/scur0110/.cache/huggingface
+export NLTK_DATA=/home/scur0110/nltk_data
+
+mkdir -p "$HF_HOME" "$NLTK_DATA"
+python -c "import nltk; nltk.download('punkt_tab', download_dir='$NLTK_DATA')"
+hf download kalpeshk2011/dipper-paraphraser-xxl --max-workers 1
 
 echo "Starting paraphrasing"
 python3 part3/utils/paraphrase.py \
