@@ -11,13 +11,15 @@ date '+[%H:%M:%S-%d/%m/%y]'
 #Change the directories to correspond to the ones you have saved the project and data
 PROJECT_HOME=/home/scur0110/NLP-Classification-Project
 INSTRUCTION_TYPE="0-shot"
-MODEL_NAME="qwen-0.5b-instruct"
+MODEL_NAME="llama-3b-instruct" # llama-3b-instruct # qwen-0.5b-instruct
 FOLD=0
 INPUT_PARAPHRASED_PATH="part3/data/paraphrases/DipperParaphraser/0/paraphrases_for_generation.pkl"
 OUTPUT_PARAPHRASED_PATH="part3/predictions/paraphrases"
 
 echo "Activating environment"
 source /home/scur0110/venv/bin/activate
+
+cd "$PROJECT_HOME"
 
 echo "Executing python script"
 # Generating the in-distribution paraphrased predictions
