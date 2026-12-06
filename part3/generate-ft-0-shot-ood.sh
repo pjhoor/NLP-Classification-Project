@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --time=01:30:00
+#SBATCH --time=00:30:00
 #SBATCH --partition=gpu_a100
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -21,8 +21,12 @@ echo "Activating environment"
 #Add the path to the virtual environment you have created
 source /home/scur0110/venv/bin/activate
 
+cd "$PROJECT_HOME"
+
 echo "Executing python script"
 
+echo "Creating output directory"
+mkdir -p "$OUTPUT_OOD_PATH"
 # In order to generate the out-of-distribution predictions
 python3 part3/utils/generate.py \
   --fold "${FOLD}" \

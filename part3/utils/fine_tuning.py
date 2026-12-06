@@ -34,6 +34,9 @@ class FineTuning:
         self.tokenizer = AutoTokenizer.from_pretrained(mid)
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
+        
+        self.tokenizer.padding_side = "right"
+        
         self.model = AutoModelForCausalLM.from_pretrained(mid, **kwargs)
         self.model.to(self.device)
       
@@ -78,12 +81,20 @@ class FineTuning:
         self.model.print_trainable_parameters()
 
     def _create_text_from_example(self, example):
-        instruction = """You are a bot that predicts the category of a news article. 
-        The options are: (A) World, (B) Sports, (C) Business, (D) Science/Technology. 
-        Just respond with the letter of the category (A/B/C/D).\n\n"""
+        instruction = """You are a bot that predicts the emotion of a sentence. 
+            The options are: (1) joy, (2) sadness, (3) anger, (4) fear, (5) shame, (6) disgust, (7) guilt. 
+            Just respond with the number of the emotion (1/2/3/4/5/6/7)."""
 
         #{0: "World", 1: "Sports", 2: "Business", 3: "Science/Technology"}
-        map_label_to_topic = {0: "A", 1: "B", 2: "C", 3: "D"}
+        map_label_to_topic = {
+                        "joy": "1",
+                        "sadness": "2",
+                        "anger": "3",
+                        "fear": "4",
+                        "shame": "5",
+                        "disgust": "6",
+                        "guilt": "7"
+                    }
         topic = map_label_to_topic[example[1]]
 
         instance = f"Input: {example[0]}\nAnswer:"
@@ -130,7 +141,7 @@ class FineTuning:
         tokenized_validation_dataset = tokenized_validation_dataset.with_format("torch")
 
         # Create the data collator
-        data_collator = DataCollatorForLanguageModeling(tokenizer=self.tokenizer, mlm=False)
+        data_collator = DataCollatorForLanguageModeling(tokenizer=self.tokenizer, mlm=False, pad_to_multiple_of=8)
 
         # Train the LoRA adapter
         trainer = SFTTrainer(model=self.model, args=self.training_args, train_dataset=tokenized_training_dataset, 
