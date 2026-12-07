@@ -81,9 +81,9 @@ class FineTuning:
         self.model.print_trainable_parameters()
 
     def _create_text_from_example(self, example):
-        instruction = """You are a bot that predicts the emotion of a sentence. 
-            The options are: (1) joy, (2) sadness, (3) anger, (4) fear, (5) shame, (6) disgust, (7) guilt. 
-            Just respond with the number of the emotion (1/2/3/4/5/6/7)."""
+        instruction = """Identify the sentence’s primary emotion: 1 joy, 2 sadness,
+      3 anger, 4 fear, 5 shame, 6 disgust, or 7 guilt. Choose the strongest
+      emotion and output only its number."""
 
         #{0: "World", 1: "Sports", 2: "Business", 3: "Science/Technology"}
         map_label_to_topic = {

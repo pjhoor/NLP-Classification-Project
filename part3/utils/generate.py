@@ -213,9 +213,9 @@ if __name__ == "__main__":
     
     original_model_name = args.model_name.split("-ft")[0]
 
-    instruction = """You are a bot that predicts the emotion of a sentence. 
-            The options are: (1) joy, (2) sadness, (3) anger, (4) fear, (5) shame, (6) disgust, (7) guilt. 
-            Just respond with the number of the emotion (1/2/3/4/5/6/7)."""
+    instruction = """Identify the sentence’s primary emotion: 1 joy, 2 sadness,
+      3 anger, 4 fear, 5 shame, 6 disgust, or 7 guilt. Choose the strongest
+      emotion and output only its number."""
     if args.instruction_type == "few-shot":
         # We use 1 sampled instance from each class from the training set to create the few-shot examples
         examples_folds = {}
