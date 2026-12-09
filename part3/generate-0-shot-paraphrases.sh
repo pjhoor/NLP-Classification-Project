@@ -14,7 +14,7 @@ INSTRUCTION_TYPE="0-shot"
 MODEL_NAME="llama-3b-instruct" # llama-3b-instruct # qwen-0.5b-instruct
 FOLD=0
 INPUT_PARAPHRASED_PATH="part3/data/paraphrases/DipperParaphraser/0/paraphrases_for_generation.pkl"
-OUTPUT_PARAPHRASED_PATH="part3/predictions/paraphrases"
+OUTPUT_PARAPHRASED_PATH="part3/predictions/paraphrases_different_prompt"
 
 echo "Activating environment"
 source /home/scur0110/venv/bin/activate

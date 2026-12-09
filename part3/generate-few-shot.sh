@@ -13,7 +13,7 @@ PROJECT_HOME=/home/scur0110/NLP-Classification-Project
 INSTRUCTION_TYPE="few-shot"
 MODEL_NAME="llama-3b-instruct" # llama-3b-instruct # qwen-0.5b-instruct
 INPUT_ID_PATH="part3/data/cross_validation_sets.pkl"
-OUTPUT_ID_PATH="part3/predictions"
+OUTPUT_ID_PATH="part3/predictions_different_prompt"
 
 cd "$PROJECT_HOME"
 

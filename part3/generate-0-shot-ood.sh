@@ -13,7 +13,7 @@ PROJECT_HOME=/home/scur0110/NLP-Classification-Project
 INSTRUCTION_TYPE="0-shot"
 MODEL_NAME="llama-3b-instruct" # llama-3b-instruct # qwen-0.5b-instruct
 INPUT_OOD_PATH="part3/data/ood_set.pkl"
-OUTPUT_OOD_PATH="part3/predictions/ood"
+OUTPUT_OOD_PATH="part3/predictions/ood_different_prompt"
 
 echo "Activating environment"
 #Add the path to the virtual environment you have created
